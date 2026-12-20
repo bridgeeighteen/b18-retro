@@ -20,8 +20,8 @@
     <img src="https://img.shields.io/github/stars/bridgeeighteen/b18-retro.svg" alt="GitHub Stars 总数">
     <img src="https://img.shields.io/gitea/stars/bridgeeighteen/b18-retro?gitea_url=https%3A%2F%2Fcodeberg.org" alt="Codeberg Stars 总数">
     <img src="https://img.shields.io/gitea/issues/all/bridgeeighteen/b18-retro?gitea_url=https%3A%2F%2Fcodeberg.org" alt="Issues 总数">
-    <img src="https://img.shields.io/packagist/v/bridgeeighteen/retro" alt="Composer 版本">
-    <img src="https://img.shields.io/packagist/l/bridgeeighteen/retro" alt="许可证">
+    <img src="https://img.shields.io/packagist/v/bridgeeighteen/b18-retro" alt="Composer 版本">
+    <img src="https://img.shields.io/packagist/l/bridgeeighteen/b18-retro" alt="许可证">
   </p>
 </div>
 
@@ -42,7 +42,7 @@
 
 ### 安装部署
 ```bash
-composer create-project bridgeeighteen/retro
+composer create-project bridgeeighteen/b18-retro
 # 如果是非生产环境，也可以克隆仓库，执行：
 composer install
 
