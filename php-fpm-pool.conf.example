@@ -1,0 +1,9 @@
+; Append to the PHP-FPM pool configuration for the gateway.
+; Keep display_errors off in production.
+[www]
+pm = ondemand
+pm.max_children = 8
+pm.process_idle_timeout = 30s
+pm.max_requests = 500
+php_admin_flag[display_errors] = off
+php_admin_flag[log_errors] = on

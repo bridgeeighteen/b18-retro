@@ -1,0 +1,12 @@
+/vendor/
+/.env
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/*.db
+/storage/*.db-*
+/storage/*.wal
+/storage/*.shm
+/storage/logs/
+*.log
+.DS_Store
+composer.lock

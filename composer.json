@@ -1,0 +1,50 @@
+{
+    "name": "bridgeeighteen/retro",
+    "description": "A WAP portal for public services of the Bridge Eighteen Community, compatible with most older devices.",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Diamochang (Mike Wang)",
+            "email": "diamochang@yeah.net",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://codeberg.org/bridgeeighteen/b18-retro",
+    "support": {
+        "issues": "https://codeberg.org/bridgeeighteen/b18-retro/issues"
+    },
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://afdian.com/a/Diamochang"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_sqlite": "*",
+        "ext-sodium": "*",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.6",
+        "firebase/php-jwt": "^6.10 || ^7.0",
+        "erusev/parsedown": "^1.8"
+    },
+    "suggest": {
+        "ext-curl": "Preferred HTTP transport for upstream b18-exam and Flarum calls (streams are used as a fallback)."
+    },
+    "autoload": {
+        "psr-4": {
+            "B18Retro\\": "src/"
+        }
+    },
+    "scripts": {
+        "init-db": "php bin/init-db.php",
+        "cleanup": "php bin/cleanup-jti.php",
+        "generate-keys": "php bin/generate-keys.php",
+        "test": "php tests/run.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

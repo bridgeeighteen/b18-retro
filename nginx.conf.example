@@ -1,0 +1,55 @@
+# Plain HTTP is an intentional architectural choice for legacy devices.
+# The gateway -> b18-exam and gateway -> Flarum links must still use HTTPS
+# (loopback HTTP is allowed for local development by the application).
+server {
+    listen 80;
+    server_name wap.bridge18.example;
+
+    root /var/www/b18wap-gateway/public;
+    index index.php;
+
+    client_max_body_size 128k;
+
+    # Gateway API
+    location /api/ {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    # Zero-JS WAP portal
+    location = /wap {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    location /wap/ {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    location = / {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 30s;
+        fastcgi_buffering off;
+    }
+
+    # Serve portal assets (wordmark, favicons, web manifest) directly.
+    location /assets/ {
+        try_files $uri =404;
+        access_log off;
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+    }
+
+    # Legacy-device-friendly response headers (also emitted by PHP).
+    add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'" always;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    # Compression is of little use to the target devices.
+    gzip off;
+}
